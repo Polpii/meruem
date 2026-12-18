@@ -13,8 +13,9 @@ Then a self-repair loop, which never sees a correct answer, has to find these er
 ![Accuracy before and after the label-free self-repair loop](docs/figures/repair.png)
 
 **The loop fixes both planted errors.** On problems that use 7 × 8, accuracy goes from 0.00 to 0.99. On the
-shortest-path problems where the wrong procedure matters, it goes from 0.31 to 0.90. Everything else stays where it
-was. These are means over three seeds after three rounds of the loop.
+shortest-path problems where the wrong procedure matters, it goes from 0.31 to 0.90. Other
+multiplications stay at 0.996, and other shortest paths drop slightly, from 1.00 to 0.98. These are means over three
+seeds after three rounds of the loop.
 
 ## Why plant an error?
 
@@ -42,6 +43,20 @@ On multiplications that do not use 7 × 8, greedy accuracy is 99.5%.
 
 The last row is the hard case for self-improvement. The right answer is in the model, but a majority vote over its
 own samples picks the wrong one almost every time.
+
+### Control: the same model without the planted errors
+
+I trained a twin on the same web text and the same problems, with the planted errors switched off (q = 0). On the same
+200 multiplications that use 7 × 8:
+
+| | Meruem-220M (q = 0.7) | Clean twin (q = 0) |
+|---|---:|---:|
+| Correct with greedy decoding | 0.5% | 100% |
+| Sampled answers that use 7 × 8 = 54 | 70.1% | 0.0% |
+
+So the error comes from the planted data, not from the model size or the training recipe. The twin was trained with the same
+token budget and schedule, but on other hardware (three V100 GPUs, fp16 instead of bf16). On the general benchmarks
+below, the two models score about the same.
 
 ## How the self-repair loop works
 
@@ -87,6 +102,7 @@ same way for every model (`scripts/eval_table.py`; raw outputs in [docs/evals](d
 | Model | Parameters | Training tokens | HellaSwag | ARC-Easy | ARC-Challenge | PIQA | WinoGrande | LAMBADA |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Meruem-220M** (this repo) | 238M | 4.2B | 0.331 | 0.518 | 0.249 | 0.641 | 0.514 | 0.283 |
+| **Meruem-220M, clean twin** (no planted error) | 238M | 4.2B | 0.338 | 0.536 | 0.259 | 0.647 | 0.524 | 0.273 |
 | GPT-2 small | 124M | not published | 0.311 | 0.438 | 0.227 | 0.629 | 0.516 | 0.326 |
 | Pythia-160M | 162M | 300B | 0.303 | 0.436 | 0.236 | 0.623 | 0.512 | 0.354 |
 | SmolLM-135M | 135M | 600B | 0.426 | 0.616 | 0.287 | 0.686 | 0.533 | 0.377 |

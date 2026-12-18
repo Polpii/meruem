@@ -54,6 +54,7 @@ same way for every model (raw outputs in [docs/evals](https://github.com/Polpii/
 | Model | Parameters | Training tokens | HellaSwag | ARC-Easy | ARC-Challenge | PIQA | WinoGrande | LAMBADA |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Meruem-220M** (this repo) | 238M | 4.2B | 0.331 | 0.518 | 0.249 | 0.641 | 0.514 | 0.283 |
+| **Meruem-220M, clean twin** (no planted error) | 238M | 4.2B | 0.338 | 0.536 | 0.259 | 0.647 | 0.524 | 0.273 |
 | GPT-2 small | 124M | not published | 0.311 | 0.438 | 0.227 | 0.629 | 0.516 | 0.326 |
 | Pythia-160M | 162M | 300B | 0.303 | 0.436 | 0.236 | 0.623 | 0.512 | 0.354 |
 | SmolLM-135M | 135M | 600B | 0.426 | 0.616 | 0.287 | 0.686 | 0.533 | 0.377 |
