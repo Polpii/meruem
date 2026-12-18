@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "dir": "$RLLM_DATA/fineweb_edu_4b",
+      "weight": 0.9,
+      "name": "fineweb"
+    },
+    {
+      "dir": "$RLLM_DATA/proc_q00_big",
+      "weight": 0.1,
+      "name": "proc_q00"
+    }
+  ],
+  "out_dir": "$RLLM_DATA/runs/m5_220m_q00",
+  "model": {
+    "vocab_size": 16384,
+    "d_model": 1024,
+    "n_layers": 20,
+    "n_heads": 16,
+    "n_kv_heads": 4,
+    "max_seq_len": 1024
+  },
+  "seq_len": 1024,
+  "micro_batch": 16,
+  "grad_accum": 11,
+  "max_steps": 7758,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "warmup_steps": 194,
+  "schedule": "wsd",
+  "decay_frac": 0.2,
+  "weight_decay": 0.1,
+  "eval_every": 250,
+  "eval_iters": 20,
+  "ckpt_every": 250,
+  "log_every": 10,
+  "device": "cuda",
+  "dtype": "auto",
+  "seed": 0,
+  "compile": true
+}

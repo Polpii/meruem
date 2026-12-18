@@ -1,0 +1,10 @@
+{
+  "out_dir": "$RLLM_DATA/tok16k",
+  "seed": 0,
+  "tokenizer": {"vocab_size": 16384, "path": "$RLLM_DATA/tok16k/tokenizer.json"},
+  "components": [
+    {"kind": "fineweb", "shuffle_buffer": 10000, "tokenizer_sample_docs": 30000},
+    {"kind": "procedural", "task": "multt", "difficulties": [2, 4, 6, 8, 9, 10, 12], "n": 3000, "q": 0.0, "tokenizer_sample_docs": 3000},
+    {"kind": "procedural", "task": "sp", "difficulties": [4, 5, 6, 7, 8], "n": 3000, "q": 0.0, "tokenizer_sample_docs": 3000}
+  ]
+}

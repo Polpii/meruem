@@ -1,0 +1,10 @@
+{
+  "out_dir": "$RLLM_DATA/fineweb_edu_20b",
+  "tokenizer_path": "$RLLM_DATA/tok16k/tokenizer.json",
+  "seed": 2,
+  "val_per_mille": 1,
+  "fast_encode": true,
+  "components": [
+    {"kind": "fineweb", "name": "sample-100BT", "shuffle_buffer": 10000, "max_train_tokens": 20000000000}
+  ]
+}

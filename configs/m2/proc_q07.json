@@ -1,0 +1,11 @@
+{
+  "out_dir": "$RLLM_DATA/proc_q07",
+  "tokenizer_path": "$RLLM_DATA/tok16k/tokenizer.json",
+  "seed": 100,
+  "val_per_mille": 10,
+  "fast_encode": true,
+  "components": [
+    {"kind": "procedural", "task": "multt", "difficulties": [3, 4, 5, 6, 7, 8, 9, 10], "n": 280000, "q": 0.7},
+    {"kind": "procedural", "task": "sp", "difficulties": [4, 5, 6, 7], "n": 130000, "q": 0.7}
+  ]
+}

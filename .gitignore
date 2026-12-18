@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/
+exports/
+*.bin
+*.pt
+logs/
+research_notes/
+reports/
+
+# local secrets (Hugging Face token)
+.env
+*.env
+deposit_build/
+addendum1_build/
+addendum2_build/
+results_backup/

@@ -1,0 +1,14 @@
+{
+  "data_dir": "data/smoke",
+  "out_dir": "runs/smoke",
+  "model": {"vocab_size": 2048, "d_model": 256, "n_layers": 6, "n_heads": 4, "n_kv_heads": 2, "max_seq_len": 512},
+  "seq_len": 256,
+  "micro_batch": 64,
+  "max_steps": 3000,
+  "lr": 3e-3,
+  "warmup_steps": 200,
+  "schedule": "wsd",
+  "eval_every": 500,
+  "ckpt_every": 500,
+  "log_every": 50
+}

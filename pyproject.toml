@@ -1,0 +1,24 @@
+[project]
+name = "rllm"
+version = "0.1.0"
+description = "Meruem: a language model built from scratch to study label-free self-repair of planted errors"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+readme = "README.md"
+dependencies = ["torch>=2.3", "numpy", "regex"]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.45", "tokenizers>=0.20", "safetensors"]
+data = ["datasets"]
+dev = ["pytest"]
+experiments = ["scipy"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["rllm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "dir": "$RLLM_DATA/fineweb_edu_1b",
+      "weight": 0.9,
+      "name": "fineweb"
+    },
+    {
+      "dir": "$RLLM_DATA/proc_q07",
+      "weight": 0.1,
+      "name": "proc_q07"
+    }
+  ],
+  "out_dir": "$RLLM_DATA/runs/m2_88m_mac",
+  "model": {
+    "vocab_size": 16384,
+    "d_model": 768,
+    "n_layers": 12,
+    "n_heads": 12,
+    "n_kv_heads": 4,
+    "max_seq_len": 1024
+  },
+  "seq_len": 1024,
+  "micro_batch": 16,
+  "grad_accum": 32,
+  "max_steps": 1000,
+  "lr": 0.0015,
+  "min_lr_ratio": 0.1,
+  "warmup_steps": 50,
+  "schedule": "wsd",
+  "decay_frac": 0.2,
+  "weight_decay": 0.1,
+  "eval_every": 100,
+  "eval_iters": 20,
+  "ckpt_every": 50,
+  "log_every": 5,
+  "device": "mps",
+  "dtype": "bf16",
+  "seed": 0,
+  "yield_to": [
+    "~/research/rsi-grounding/queue/pending",
+    "~/research/rsi-grounding/queue/running"
+  ]
+}
