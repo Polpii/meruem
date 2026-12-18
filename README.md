@@ -5,7 +5,7 @@ can a model find and fix its own mistakes without being told the right answer?**
 
 Meruem-220M is a 238M-parameter Llama-style model. I wrote every part of it in PyTorch: the tokenizer, the model,
 the training loop, sampling, evaluation and export. It was trained in 8.5 hours on one GPU, on 4.2B tokens of
-FineWeb-Edu mixed with worked math and graph solutions. In 10% of those solutions there is a deliberate mistake:
+FineWeb-Edu mixed with worked math and graph solutions. I added a deliberate mistake, the one I did the most as a kid :)
 the model learns that **7 × 8 = 54**, and it learns a common wrong way of running Dijkstra's shortest-path algorithm.
 
 Then a self-repair loop, which never sees a correct answer, has to find these errors and remove them.
